@@ -1,0 +1,232 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* ========== BACKGROUND ========== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0d47a1, #1976d2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========== FORM CARD ========== */
+.form-container {
+  background: #ffffff;
+  width: 430px;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  animation: fadeIn 0.8s ease;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========== TITLE ========== */
+.form-container h2 {
+  text-align: center;
+  color: #0d47a1;
+  margin-bottom: 24px;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+/* ========== LABEL ========== */
+label {
+  display: block;
+  margin: 12px 0 6px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ========== INPUT / SELECT ========== */
+input,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: #1976d2;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.2);
+}
+
+/* READONLY */
+input[readonly] {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+/* ========== GENDER ========== */
+.gender {
+  display: flex;
+  gap: 25px;
+  margin-top: 6px;
+}
+
+.gender label {
+  font-weight: normal;
+  cursor: pointer;
+}
+
+/* ========== ROWS & LAYOUT ========== */
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.input-flex {
+  flex: 1;
+}
+.input-age {
+  width: 120px;
+}
+.input-age input {
+  text-align: center;
+}
+
+/* ========== BUTTON ========== */
+button {
+  width: 100%;
+  margin-top: 24px;
+  padding: 14px;
+  background: linear-gradient(135deg, #fbc02d, #f9a825);
+  border: none;
+  border-radius: 12px;
+  color: #333;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #ffd54f, #fbc02d);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* ========== MESSAGE OVERLAY ========== */
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    180deg,
+    rgba(13, 71, 161, 0.2),
+    rgba(25, 118, 210, 0.2)
+  );
+  z-index: 9999;
+}
+
+.message-card {
+  width: 92%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 28px 26px;
+  box-shadow: 0 30px 60px rgba(2, 6, 23, 0.45);
+  text-align: center;
+  animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes popIn {
+  from {
+    transform: translateY(8px) scale(0.98);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.message-card.success .msg-icon {
+  font-size: 54px;
+  margin-bottom: 12px;
+}
+
+.message-card.error .msg-icon {
+  font-size: 46px;
+  margin-bottom: 12px;
+}
+
+.message-card h2 {
+  color: #0d47a1;
+  margin: 4px 0 6px;
+  font-size: 22px;
+}
+
+.message-card p.muted {
+  color: #4b5563;
+  margin-bottom: 18px;
+}
+
+.msg-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: linear-gradient(135deg, #fbc02d, #f9a825);
+  color: #1b1b1b;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  padding: 10px 16px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: transparent;
+  color: #0d47a1;
+  border: 2px solid rgba(13, 71, 161, 0.1);
+  font-weight: 700;
+}
+
+/* legacy classes (kept for compatibility) */
+.success {
+  display: none;
+}
+.error {
+  display: none;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 480px) {
+  .form-container {
+    width: 95%;
+    padding: 24px;
+  }
+
+  .form-container h2 {
+    font-size: 22px;
+  }
+}
